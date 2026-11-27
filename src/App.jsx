@@ -17,6 +17,7 @@ import PrivacyPolicy from "./components/PrivacyPolicy";
 import TermsConditions from "./components/TermsConditions";
 import RefundPolicy from "./components/RefundPolicy";
 import PremiumPlans from "./components/Premium";
+import { ChatComponent } from "./components/ChatComponent";
 
 function App() {
   return (
@@ -36,6 +37,7 @@ function App() {
           <Route path="requests" element={<RequestReceived />} />
           <Route path="profile" element={<Profile />} />
           <Route path="premium" element={<PremiumPlans/>}/>
+          <Route path="chat/:toUserId" element={<ChatComponent/>} />
 
           {/* Company Pages */}
           <Route path="about" element={<AboutUs />} />

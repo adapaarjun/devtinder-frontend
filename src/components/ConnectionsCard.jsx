@@ -1,12 +1,13 @@
+import { Link } from "react-router-dom";
 import bgImage from "../assets/devtinder.png";
 import getImageUrl from "../utils/getImageUrl";
 
 const ConnectionsCard = ({ item }) => {
-  const { firstName, lastName, gender, age, about, photoUrl } = item;
+  const { firstName, lastName, gender, age, about, photoUrl,_id} = item;
 
 
   return (
-    <div
+    <div key={_id}
       className="card card-side shrink-0 rounded-2xl border border-base-300 bg-base-100 bg-cover bg-center p-4 shadow-lg transition-all duration-300 hover:shadow-xl sm:p-5 gap-4"
       style={{ backgroundImage: `url(${bgImage})` }}
     >
@@ -47,6 +48,13 @@ const ConnectionsCard = ({ item }) => {
             </p>
           </div>
         )}
+      </div>
+      <div className="">
+        <Link to={'/chat/' + _id}>
+        <button className="btn btn-primary">
+          Chat
+        </button>
+        </Link>
       </div>
     </div>
   );

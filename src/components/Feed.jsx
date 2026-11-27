@@ -10,6 +10,7 @@ import getImageUrl from "../utils/getImageUrl";
 
 function Feed() {
   const dispatch = useDispatch();
+  const [loading,setLoading] = useState(true);
   const getFeedStore = useSelector(
     (store) => store.feedStore.feedData
   );
@@ -20,7 +21,6 @@ function Feed() {
 
   const fetchFeed = async () => {
     if (getFeedStore.length > 0) return;
-
     try {
       const res = await axios.get(BASE_URL + "feed", {
         withCredentials: true,
@@ -28,6 +28,8 @@ function Feed() {
       dispatch(addFeed(res.data.data));
     } catch (err) {
       console.log(err.message);
+    } finally {
+      setLoading(false)
     }
   };
 
@@ -44,6 +46,32 @@ function Feed() {
       setSelectedUser(null);
     },5000)
   }
+
+    // Loading state
+  if (loading) {
+    return (
+      <div className="flex min-h-[calc(100vh-8rem)] items-center justify-center">
+        <h1 className="text-2xl font-semibold">
+          Loading Feed...
+        </h1>
+      </div>
+    );
+  }
+
+    // Empty feed state
+  if (!getFeedStore || getFeedStore.length === 0) {
+    return (
+      <div className="flex min-h-[calc(100vh-8rem)] flex-col items-center justify-center gap-3">
+        <h1 className="text-2xl font-bold">
+          No Feed To Show
+        </h1>
+        <p className="text-gray-500">
+          You've viewed all available profiles. Please check back later!
+        </p>
+      </div>
+    );
+  }
+
 
   return (
     <div className="flex min-h-[calc(100vh-8rem)] items-center justify-center p-4">
